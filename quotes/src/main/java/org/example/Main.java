@@ -18,7 +18,7 @@ public class Main {
             String a = scanner.nextLine();
 
             if(a.equals("종료")){
-                return;
+                break;
             }
             else if (a.equals("등록")) {
                 System.out.print("명언 : ");
