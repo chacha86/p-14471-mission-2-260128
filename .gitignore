@@ -4,6 +4,12 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
+# runtime data (과제 실행 시 생성됨)
+db/wiseSaying/*.json
+db/wiseSaying/lastId.txt
+data.json
+
+
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml
