@@ -31,17 +31,26 @@ public class Main {
 
                 id++;
             }
-            else if(a.equals("목록")){
+            else if(a.equals("목록")) {
                 System.out.println("번호 / 작가 / 명언");
                 System.out.println("----------------------");
 
-                for( int i = quoteList.size()-1 ; i >=0; i --){
-                    System.out.println(quoteList.get(i).id + " / "+quoteList.get(i).author + " / " + quoteList.get(i).wiseSaying);
+                for (int i = quoteList.size() - 1; i >= 0; i--) {
+                    System.out.println(quoteList.get(i).id + " / " + quoteList.get(i).author + " / " + quoteList.get(i).wiseSaying);
                 }
 
 
+            } else if (a.startsWith("삭제")) {
+                int num = Integer.parseInt(a.substring(a.length() - 1));
+
+                for(int i = 0; i < quoteList.size(); i++){
+                    if(quoteList.get(i).id == num){
+                        quoteList.remove(i);
+                        System.out.println(num+"번 명언이 삭제되었습니다.");
+                        break;
+                    }
                 }
-            else {
+            } else {
                 System.out.println("잘못된 입력");
             }
         }
