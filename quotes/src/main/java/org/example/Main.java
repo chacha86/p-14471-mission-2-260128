@@ -7,7 +7,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        List<Quote> quoteList = new ArrayList<>();
+        List<WiseSaying> wiseSayingList = new ArrayList<>();
 
         System.out.println("== 명언 앱 ==");
         int id = 1;
@@ -26,8 +26,8 @@ public class Main {
                 String author = scanner.nextLine();
 
                 System.out.println(id + "번 명언이 등록되었습니다.");
-                Quote quote = new Quote(id, wiseSaying, author);
-                quoteList.add(quote);
+                WiseSaying quote = new WiseSaying(id, wiseSaying, author);
+                wiseSayingList.add(quote);
 
                 id++;
             }
@@ -35,17 +35,17 @@ public class Main {
                 System.out.println("번호 / 작가 / 명언");
                 System.out.println("----------------------");
 
-                for (int i = quoteList.size() - 1; i >= 0; i--) {
-                    System.out.println(quoteList.get(i).id + " / " + quoteList.get(i).author + " / " + quoteList.get(i).wiseSaying);
+                for (int i = wiseSayingList.size() - 1; i >= 0; i--) {
+                    System.out.println(wiseSayingList.get(i).id + " / " + wiseSayingList.get(i).author + " / " + wiseSayingList.get(i).wiseSaying);
                 }
 
 
             } else if (a.startsWith("삭제")) {
                 int num = Integer.parseInt(a.substring(a.length() - 1));
 
-                for(int i = 0; i < quoteList.size(); i++){
-                    if(quoteList.get(i).id == num){
-                        quoteList.remove(i);
+                for(int i = 0; i < wiseSayingList.size(); i++){
+                    if(wiseSayingList.get(i).id == num){
+                        wiseSayingList.remove(i);
                         System.out.println(num+"번 명언이 삭제되었습니다.");
                         break;
                     }
@@ -58,14 +58,3 @@ public class Main {
 }
 
 
-class Quote {
-    int id;
-    String wiseSaying;
-    String author;
-
-    public Quote(int id, String wiseSaying, String author) {
-        this.id = id;
-        this.wiseSaying = wiseSaying;
-        this.author = author;
-    }
-}
