@@ -2,12 +2,37 @@ package org.example;
 
 class WiseSaying {
     int id;
-    String wiseSaying;
+    String content;
     String author;
 
-    public WiseSaying(int id, String wiseSaying, String author) {
+    public WiseSaying(int id, String content, String author) {
         this.id = id;
-        this.wiseSaying = wiseSaying;
+        this.content = content;
+        this.author = author;
+    }
+
+    // cmd + n
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
         this.author = author;
     }
 }
