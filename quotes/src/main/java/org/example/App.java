@@ -3,6 +3,7 @@ package org.example;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.IntStream;
 
 public class App {
     private Scanner scanner = new Scanner(System.in);
@@ -63,14 +64,10 @@ public class App {
     }
 
     private int findIndexById(int id) {
-        for (int i = 0; i < wiseSayings.size(); i++) {
-            WiseSaying foundedWiseSaying = wiseSayings.get(i);
-            if (id == foundedWiseSaying.getId()) {
-                return i;
-            }
-        }
-
-        return -1;
+        return IntStream.range(0, wiseSayings.size())
+                .filter(i -> wiseSayings.get(i).getId() == id)
+                .findFirst()
+                .orElse(-1);
     }
 
     private void actionDelete(String cmd) {
@@ -108,9 +105,17 @@ public class App {
         System.out.println("번호 / 작가 / 명언");
         System.out.println("----------------------");
 
-        for (int i = wiseSayings.size() - 1; i >= 0; i--) {
-            System.out.println(wiseSayings.get(i).id + " / " + wiseSayings.get(i).author + " / " + wiseSayings.get(i).content);
-        }
+//        for (int i = wiseSayings.size() - 1; i >= 0; i--) {
+//            System.out.println(wiseSayings.get(i).id + " / " + wiseSayings.get(i).author + " / " + wiseSayings.get(i).content);
+//        }
+
+        wiseSayings.reversed()
+                .stream()
+                .forEach(w -> {
+                    System.out.println(w.getId() + " / " + w.getAuthor() + " / " + w.getContent());
+                });
+
+
     }
 
     private void actionWrite() {
