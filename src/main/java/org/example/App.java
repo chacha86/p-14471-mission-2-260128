@@ -124,18 +124,12 @@ public class App {
 
     public boolean delete(int deleteTarget)
     {
-        int foundIndex = -1;
+        int foundIndex = findIndexById(deleteTarget);
 
-        for(int i = 0; i <= lastWiseSayingIndex; i++)
+        if(foundIndex == -1)
         {
-            WiseSaying foundedWiseSaying = wiseSayings[i];
-            if(deleteTarget == foundedWiseSaying.id)
-            {
-                foundIndex = i;
-            }
+            return false;
         }
-
-        if(foundIndex == -1) return false;
 
         for(int i = foundIndex; i < lastWiseSayingIndex; i++)
         {
@@ -174,16 +168,27 @@ public class App {
         wiseSaying.content = content;
     }
 
-    public WiseSaying findById(int modifyTarget)
+    public WiseSaying findById(int id)
+    {
+        int foundedIndex = findIndexById(id);
+
+        if(foundedIndex == -1)
+        {
+            return null;
+        }
+    return wiseSayings[foundedIndex];
+    }
+
+    public int findIndexById(int id)
     {
         for(int i = 0; i <= lastWiseSayingIndex; i++)
         {
             WiseSaying foundedWiseSaying = wiseSayings[i];
-            if(modifyTarget == foundedWiseSaying.id)
+            if(id == foundedWiseSaying.id)
             {
-                return  wiseSayings[i];
+                return i;
             }
         }
-        return null;
+        return -1;
     }
 }
