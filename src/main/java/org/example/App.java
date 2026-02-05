@@ -1,7 +1,4 @@
 package org.example;
-
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class App {
@@ -33,6 +30,10 @@ public class App {
             {
                 actionList();
             }
+            else if(cmd.startsWith("삭제"))
+            {
+                actionDelete(cmd);
+            }
         }
     }
 
@@ -53,9 +54,10 @@ public class App {
         System.out.println("번호 / 작가 / 명언");
         System.out.println("----------------------");
 
-        List<WiseSaying> wiseSayingList = findList(); //배열 버전: WiseSaying[] foundedWiseSayings = findList();
+        //리스트 버전: List<WiseSaying> wiseSayingList = findList();
+        WiseSaying[] foundedWiseSayings = findList();
 
-        for(WiseSaying wiseSaying : wiseSayingList) //배열 버전: for(WiseSaying wiseSaying : foundedWiseSayings)
+        for(WiseSaying wiseSaying : foundedWiseSayings) //리스트 버전: for(WiseSaying wiseSaying : wiseSayingList)
         {
             System.out.printf("%d / %s / %s\n", wiseSaying.id, wiseSaying.author, wiseSaying.content);
             //형식화된 출력을 할 때는, printf 사용 (줄바꿈 기능 x)
@@ -73,6 +75,7 @@ public class App {
         return wiseSaying;
     }
 
+    /* 리스트 버전 findList()
     public List<WiseSaying> findList()
     {
         List<WiseSaying> wiseSayingList = new ArrayList<>();
@@ -84,8 +87,8 @@ public class App {
         }
         return wiseSayingList;
     }
+    */
 
-    /* 배열버전 findList()
     public WiseSaying[] findList()
     {
         WiseSaying[] foundedWiseSayings = new WiseSaying[lastWiseSayingIndex+1];
@@ -98,6 +101,36 @@ public class App {
         }
         return foundedWiseSayings;
     }
-    */
-}
 
+    public void actionDelete(String cmd)
+    {
+        String idstr = cmd.split("=")[1];
+        int id = Integer.parseInt(idstr);
+
+        delete(id);
+        System.out.printf("%d번 명언이 삭제되었습니다.\n", id);
+    }
+
+    public void delete(int deleteTarget)
+    {
+        int foundIndex = -1;
+
+        for(int i = 0; i <= lastWiseSayingIndex; i++)
+        {
+            WiseSaying foundedWiseSaying = wiseSayings[i];
+            if(deleteTarget == foundedWiseSaying.id)
+            {
+                foundIndex = i;
+            }
+        }
+
+        if(foundIndex == -1) return;
+
+        for(int i = foundIndex; i < lastWiseSayingIndex; i++)
+        {
+            wiseSayings[i] = wiseSayings[i+1];
+        }
+
+        lastWiseSayingIndex--;
+    }
+}
