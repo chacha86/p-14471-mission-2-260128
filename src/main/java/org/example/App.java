@@ -107,11 +107,18 @@ public class App {
         String idstr = cmd.split("=")[1];
         int id = Integer.parseInt(idstr);
 
-        delete(id);
+        boolean rst = delete(id);
+
+        if(!rst)
+        {
+            System.out.printf("%d번 명언은 존재하지 않습니다.\n", id);
+            return;
+        }
+
         System.out.printf("%d번 명언이 삭제되었습니다.\n", id);
     }
 
-    public void delete(int deleteTarget)
+    public boolean delete(int deleteTarget)
     {
         int foundIndex = -1;
 
@@ -124,7 +131,7 @@ public class App {
             }
         }
 
-        if(foundIndex == -1) return;
+        if(foundIndex == -1) return false;
 
         for(int i = foundIndex; i < lastWiseSayingIndex; i++)
         {
@@ -132,5 +139,6 @@ public class App {
         }
 
         lastWiseSayingIndex--;
+        return true;
     }
 }
