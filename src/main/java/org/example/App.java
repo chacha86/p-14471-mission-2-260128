@@ -1,4 +1,7 @@
 package org.example;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class App {
@@ -50,11 +53,12 @@ public class App {
         System.out.println("번호 / 작가 / 명언");
         System.out.println("----------------------");
 
-        for(int i = lastWiseSayingIndex; i >= 0 ; i--) //비순차, 인덱스값이기에 포함(>=)
-        //  for(int i = 0; i <= lastWiseSayingIndex; i++) // 순차
+        List<WiseSaying> wiseSayingList = findList(); //배열 버전: WiseSaying[] foundedWiseSayings = findList();
+
+        for(WiseSaying wiseSaying : wiseSayingList) //배열 버전: for(WiseSaying wiseSaying : foundedWiseSayings)
         {
-            WiseSaying foundedWiseSaying = wiseSayings[i];
-            System.out.println(foundedWiseSaying.id + " / " + foundedWiseSaying.author + " / " + foundedWiseSaying.content);
+            System.out.printf("%d / %s / %s\n", wiseSaying.id, wiseSaying.author, wiseSaying.content);
+            //형식화된 출력을 할 때는, printf 사용 (줄바꿈 기능 x)
         }
     }
 
@@ -69,5 +73,31 @@ public class App {
         return wiseSaying;
     }
 
+    public List<WiseSaying> findList()
+    {
+        List<WiseSaying> wiseSayingList = new ArrayList<>();
+
+        for(int i= lastWiseSayingIndex; i >= 0; i--)
+        {
+            WiseSaying foundedWiseSaying = wiseSayings[i];
+            wiseSayingList.add(foundedWiseSaying);
+        }
+        return wiseSayingList;
+    }
+
+    /* 배열버전 findList()
+    public WiseSaying[] findList()
+    {
+        WiseSaying[] foundedWiseSayings = new WiseSaying[lastWiseSayingIndex+1];
+        int foundedWiseSayingsIndex = -1;
+
+        for(int i = lastWiseSayingIndex; i >= 0; i--)
+        {
+            WiseSaying foundedWiseSaying = wiseSayings[i];
+            foundedWiseSayings[++foundedWiseSayingsIndex] = foundedWiseSaying;
+        }
+        return foundedWiseSayings;
+    }
+    */
 }
 
