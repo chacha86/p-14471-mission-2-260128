@@ -4,10 +4,28 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("== 명언 앱 ==");
-        System.out.print("명령) ");
-
         Scanner sc = new Scanner(System.in);
-        sc.nextLine(); // 입력값 받기
+        System.out.println("== 명언 앱 ==");
+
+
+        while (true)
+        {
+            System.out.print("명령) ");
+            String cmd = sc.nextLine(); // 입력값 받기
+
+            if(cmd.equals("종료"))    //문자열이 같은지는 ==가 아닌,  str1.equals("비교문자")
+            {
+                break;
+            }
+            else if(cmd.equals("등록"))
+            {
+                System.out.print("명언: ");
+                String wiseSaying = sc.nextLine();
+                System.out.print("작가: ");
+                String author = sc.nextLine();
+            }
+        }
+
+
     }
 }
