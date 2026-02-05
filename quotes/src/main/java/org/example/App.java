@@ -105,9 +105,6 @@ public class App {
         System.out.println("번호 / 작가 / 명언");
         System.out.println("----------------------");
 
-//        for (int i = wiseSayings.size() - 1; i >= 0; i--) {
-//            System.out.println(wiseSayings.get(i).id + " / " + wiseSayings.get(i).author + " / " + wiseSayings.get(i).content);
-//        } 안녕하세요
 
         wiseSayings.reversed()
                 .stream()
