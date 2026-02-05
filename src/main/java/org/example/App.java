@@ -3,10 +3,10 @@ import java.util.Scanner;
 
 public class App {
     //인스턴스 변수로, 해당 클래스 내 모든 함수가 공유 가능
-    Scanner sc = new Scanner(System.in);
-    int lastId = 0; //n번째 명언
-    WiseSaying[] wiseSayings = new WiseSaying[10];
-    int lastWiseSayingIndex = -1;
+    private Scanner sc = new Scanner(System.in);
+    private int lastId = 0; //n번째 명언
+    private WiseSaying[] wiseSayings = new WiseSaying[10];
+    private int lastWiseSayingIndex = -1;
 
     public void run()
     {
@@ -50,6 +50,7 @@ public class App {
 
         WiseSaying wiseSaying = write(content, author);
 
+
         System.out.println(lastId + "번 명언이 등록되었습니다.");
     }
 
@@ -63,19 +64,15 @@ public class App {
 
         for(WiseSaying wiseSaying : foundedWiseSayings) //리스트 버전: for(WiseSaying wiseSaying : wiseSayingList)
         {
-            System.out.printf("%d / %s / %s\n", wiseSaying.id, wiseSaying.author, wiseSaying.content);
+            System.out.printf("%d / %s / %s\n", wiseSaying.getId(), wiseSaying.getAuthor(), wiseSaying.getContent());
             //형식화된 출력을 할 때는, printf 사용 (줄바꿈 기능 x)
         }
     }
 
     public WiseSaying write(String content, String author)
     {
-        WiseSaying wiseSaying = new WiseSaying();
-        wiseSaying.id = ++lastId;
-        wiseSaying.author = author;
-        wiseSaying.content = content;
+        WiseSaying wiseSaying = new WiseSaying(++lastId, author, content);
         wiseSayings[++lastWiseSayingIndex] = wiseSaying;
-
         return wiseSaying;
     }
 
@@ -152,10 +149,10 @@ public class App {
             return;
         }
 
-        System.out.printf("명언(기존) : %s\n", wiseSaying.content);
+        System.out.printf("명언(기존) : %s\n", wiseSaying.getContent());
         System.out.print("명언 : ");
         String content = sc.nextLine();
-        System.out.printf("작가(기존) : %s\n", wiseSaying.author);
+        System.out.printf("작가(기존) : %s\n", wiseSaying.getAuthor());
         System.out.print("작가 : ");
         String author = sc.nextLine();
 
@@ -164,8 +161,8 @@ public class App {
 
     public void modify(WiseSaying wiseSaying, String author, String content)
     {
-        wiseSaying.author = author;
-        wiseSaying.content = content;
+        wiseSaying.setAuthor(author);
+        wiseSaying.setContent(content);
     }
 
     public WiseSaying findById(int id)
@@ -184,7 +181,7 @@ public class App {
         for(int i = 0; i <= lastWiseSayingIndex; i++)
         {
             WiseSaying foundedWiseSaying = wiseSayings[i];
-            if(id == foundedWiseSaying.id)
+            if(id == foundedWiseSaying.getId())
             {
                 return i;
             }
