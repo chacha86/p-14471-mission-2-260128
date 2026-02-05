@@ -34,6 +34,10 @@ public class App {
             {
                 actionDelete(cmd);
             }
+            else if(cmd.startsWith("수정"))
+            {
+                actionModify(cmd);
+            }
         }
     }
 
@@ -140,5 +144,46 @@ public class App {
 
         lastWiseSayingIndex--;
         return true;
+    }
+
+    public void actionModify(String cmd)
+    {
+        String idStr = cmd.split("=")[1];
+        int id = Integer.parseInt(idStr);
+        WiseSaying wiseSaying = findById(id);
+
+        if(wiseSaying == null)
+        {
+            System.out.printf("%d번 명언은 존재하지 않습니다.\n", id);
+            return;
+        }
+
+        System.out.printf("명언(기존) : %s\n", wiseSaying.content);
+        System.out.print("명언 : ");
+        String content = sc.nextLine();
+        System.out.printf("작가(기존) : %s\n", wiseSaying.author);
+        System.out.print("작가 : ");
+        String author = sc.nextLine();
+
+        modify(wiseSaying, author, content);
+    }
+
+    public void modify(WiseSaying wiseSaying, String author, String content)
+    {
+        wiseSaying.author = author;
+        wiseSaying.content = content;
+    }
+
+    public WiseSaying findById(int modifyTarget)
+    {
+        for(int i = 0; i <= lastWiseSayingIndex; i++)
+        {
+            WiseSaying foundedWiseSaying = wiseSayings[i];
+            if(modifyTarget == foundedWiseSaying.id)
+            {
+                return  wiseSayings[i];
+            }
+        }
+        return null;
     }
 }
