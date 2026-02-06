@@ -6,5 +6,6 @@ public class Main {
 
         App app = new App();
         app.run();
+
     }
 }
